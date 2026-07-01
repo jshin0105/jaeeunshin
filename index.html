@@ -394,12 +394,12 @@
         <div class="collab-card">
           <h3>Academic co-research</h3>
           <p>Joint papers, comparative studies, or grant proposals in development evaluation, aid policy, or related fields.</p>
-          <a href="mailto:jshin0105@yonsei.ac.kr?subject=Research%20collaboration%20inquiry">Propose a collaboration →</a>
+          <a href="mailto:jshin0105@yonsei.ac.kr?subject=Research%20collaboration%20inquiry" class="mail-link" data-email="jshin0105@yonsei.ac.kr">Propose a collaboration →</a>
         </div>
         <div class="collab-card">
           <h3>Contracted evaluation &amp; consulting</h3>
           <p>Program evaluations, impact assessments, or evaluation framework design for agencies, NGOs, and multilateral programs.</p>
-          <a href="mailto:jshin0105@yonsei.ac.kr?subject=Evaluation%20project%20inquiry">Discuss a project →</a>
+          <a href="mailto:jshin0105@yonsei.ac.kr?subject=Evaluation%20project%20inquiry" class="mail-link" data-email="jshin0105@yonsei.ac.kr">Discuss a project →</a>
         </div>
       </div>
     </div>
@@ -412,7 +412,7 @@
     <div class="foot-row">
       <p>© 2026 Jae Eun Shin · Graduate School of International Studies, Yonsei University</p>
       <div class="foot-links">
-        <a href="mailto:jshin0105@yonsei.ac.kr">jshin0105@yonsei.ac.kr</a>
+        <a href="mailto:jshin0105@yonsei.ac.kr" class="mail-link" data-email="jshin0105@yonsei.ac.kr">jshin0105@yonsei.ac.kr</a>
         <a href="assets/Jae_Eun_Shin_CV.pdf" target="_blank">CV</a>
       </div>
     </div>
@@ -424,6 +424,19 @@
   const links = document.getElementById('navLinks');
   toggle.addEventListener('click', () => links.classList.toggle('open'));
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  document.querySelectorAll('.mail-link').forEach(link => {
+    const original = link.textContent;
+    link.addEventListener('click', () => {
+      const email = link.getAttribute('data-email');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => {
+          link.textContent = 'Copied ' + email + ' ✓';
+          setTimeout(() => { link.textContent = original; }, 2500);
+        });
+      }
+    });
+  });
 </script>
 
 </body>
