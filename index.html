@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jae Eun Shin — International Development Evaluation & Policy Research</title>
+<meta name="description" content="Jae Eun Shin, Assistant Professor at Yonsei GSIS. Research and practice in international development evaluation, aid effectiveness, and policy analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF8F4;
+    --cream-2:#F3F0E8;
+    --ink:#20211D;
+    --ink-soft:#5B5A54;
+    --ink-faint:#8C8A80;
+    --line:#E7E3D8;
+    --line-strong:#DDD9CC;
+    --rust:#B3401F;
+    --rust-dark:#8A3018;
+    --rust-tint:#F1E1D8;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Source Serif 4', Georgia, serif;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 32px;}
+  img{max-width:100%; display:block;}
+
+  /* ---- Nav ---- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(250,248,244,0.92);
+    backdrop-filter:saturate(180%) blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand img{width:30px; height:30px; border-radius:50%; object-fit:cover;}
+  .brand span{font-family:'Source Serif 4', Georgia, serif; font-size:17px; color:var(--ink);}
+  .navlinks{display:flex; align-items:center; gap:26px; font-size:13.5px; color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks .cv-link{color:var(--rust); font-weight:500;}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:4px;}
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    display:block; width:22px; height:1.5px; background:var(--ink); position:relative;
+  }
+  .nav-toggle span::before{content:''; position:absolute; top:-7px;}
+  .nav-toggle span::after{content:''; position:absolute; top:7px;}
+
+  /* ---- Hero ---- */
+  .hero{padding:64px 0 40px;}
+  .accent-bar{width:36px; height:3px; background:var(--rust); border-radius:2px; margin-bottom:20px;}
+  .eyebrow{
+    font-family:'Source Serif 4', Georgia, serif; font-style:italic;
+    font-size:14px; letter-spacing:0.3px; color:var(--rust); margin:0 0 16px;
+  }
+  h1{
+    font-family:'Source Serif 4', Georgia, serif; font-weight:400;
+    font-size:44px; line-height:1.25; margin:0 0 22px; color:var(--ink);
+    max-width:640px;
+  }
+  .lede{font-size:16.5px; color:var(--ink-soft); line-height:1.75; max-width:540px; margin:0 0 32px;}
+  .btnrow{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px;}
+  .btn{
+    display:inline-block; padding:12px 22px; border-radius:6px;
+    font-size:14px; font-weight:500; cursor:pointer;
+  }
+  .btn-primary{background:var(--rust); color:#fff;}
+  .btn-primary:hover{background:var(--rust-dark);}
+  .btn-secondary{border:1px solid var(--line-strong); color:var(--ink); background:transparent;}
+  .btn-secondary:hover{border-color:var(--ink-faint);}
+  .stats{display:flex; gap:44px; border-top:1px solid var(--line); padding-top:24px; flex-wrap:wrap;}
+  .stat-num{font-family:'Source Serif 4', Georgia, serif; font-size:24px; color:var(--ink); margin:0;}
+  .stat-label{font-size:12.5px; color:var(--ink-faint); margin:3px 0 0;}
+
+  /* ---- Section shell ---- */
+  section{padding:56px 0;}
+  .section-line{border-top:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:34px; gap:20px; flex-wrap:wrap;}
+  .section-head h2{
+    font-family:'Source Serif 4', Georgia, serif; font-weight:400; font-size:26px; margin:0; color:var(--ink);
+  }
+  .section-tag{font-size:12.5px; letter-spacing:1px; color:var(--ink-faint); text-transform:uppercase; margin:0 0 8px;}
+  .section-head .more{font-size:13.5px; color:var(--rust); font-weight:500; white-space:nowrap;}
+
+  /* ---- About ---- */
+  .about-grid{display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:start;}
+  .about-grid img{width:100%; border-radius:10px; object-fit:cover;}
+  .about-grid p{font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 14px;}
+  .about-grid p:last-child{margin-bottom:0;}
+
+  /* ---- Research cards ---- */
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .card{
+    background:var(--cream-2); border-radius:10px; padding:22px 20px;
+  }
+  .card h3{font-family:'Source Serif 4', Georgia, serif; font-weight:400; font-size:17px; margin:0 0 10px; color:var(--ink);}
+  .card p{font-size:13.5px; color:var(--ink-soft); line-height:1.65; margin:0;}
+
+  /* ---- Publications list ---- */
+  .pub{padding:18px 0; border-bottom:1px solid var(--line);}
+  .pub:first-child{padding-top:0;}
+  .pub:last-child{border-bottom:none;}
+  .pub-year{
+    display:inline-block; font-size:12px; color:var(--rust); font-weight:500;
+    background:var(--rust-tint); padding:2px 9px; border-radius:20px; margin-bottom:9px;
+  }
+  .pub p{margin:0; font-size:14.5px; color:var(--ink); line-height:1.6;}
+  .pub .journal{color:var(--ink-soft); font-style:italic;}
+  .pub .tag{color:var(--ink-faint); font-size:13px;}
+
+  /* ---- Projects ---- */
+  .proj{padding:20px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  .proj:first-child{padding-top:0;}
+  .proj:last-child{border-bottom:none;}
+  .proj-title{font-size:15px; color:var(--ink); margin:0 0 6px; font-weight:500;}
+  .proj-role{font-size:13.5px; color:var(--ink-soft); margin:0;}
+  .proj-when{font-size:13px; color:var(--ink-faint); white-space:nowrap; padding-top:2px;}
+
+  /* ---- Teaching ---- */
+  .teach-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  .teach-grid h4{font-size:13px; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink-faint); margin:0 0 14px;}
+  .teach-grid ul{list-style:none; margin:0; padding:0;}
+  .teach-grid li{font-size:14.5px; color:var(--ink); padding:9px 0; border-bottom:1px solid var(--line);}
+  .teach-grid li:last-child{border-bottom:none;}
+
+  /* ---- Collaborate CTA ---- */
+  .collab{background:var(--ink); border-radius:14px; padding:48px 44px; color:#fff;}
+  .collab h2{font-family:'Source Serif 4', Georgia, serif; font-weight:400; font-size:26px; margin:0 0 12px; color:#fff;}
+  .collab > p{font-size:15px; color:#C7C5BC; line-height:1.7; margin:0 0 30px; max-width:560px;}
+  .collab-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .collab-card{background:rgba(255,255,255,0.06); border-radius:10px; padding:22px;}
+  .collab-card h3{font-size:15.5px; font-weight:500; margin:0 0 8px; color:#fff;}
+  .collab-card p{font-size:13.5px; color:#B9B7AE; line-height:1.6; margin:0 0 16px;}
+  .collab-card a{font-size:13.5px; color:#E0995A; font-weight:500;}
+  .collab-card a:hover{color:#EFAE78;}
+
+  /* ---- Footer ---- */
+  footer{padding:36px 0 48px; border-top:1px solid var(--line);}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  .foot-row p{font-size:13px; color:var(--ink-faint); margin:0;}
+  .foot-links{display:flex; gap:18px; font-size:13px; color:var(--ink-soft);}
+  .foot-links a:hover{color:var(--rust);}
+
+  @media (max-width: 760px){
+    h1{font-size:32px;}
+    .navlinks{
+      position:fixed; top:64px; left:0; right:0; background:var(--cream);
+      flex-direction:column; align-items:flex-start; padding:20px 32px;
+      border-bottom:1px solid var(--line); gap:16px; display:none;
+    }
+    .navlinks.open{display:flex;}
+    .nav-toggle{display:block;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-grid img{width:140px;}
+    .grid3{grid-template-columns:1fr;}
+    .teach-grid{grid-template-columns:1fr;}
+    .collab-grid{grid-template-columns:1fr;}
+    .stats{gap:28px;}
+    .collab{padding:36px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <img src="assets/photo.jpg" alt="Jae Eun Shin">
+        <span>Jae Eun Shin</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span></button>
+      <div class="navlinks" id="navLinks">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#practice">Practice</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+        <a class="cv-link" href="assets/Jae_Eun_Shin_CV.pdf" target="_blank">CV ↓</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="accent-bar"></div>
+    <p class="eyebrow">Assistant Professor, Yonsei GSIS · Evaluation Practitioner</p>
+    <h1>Bridging research and practice<br>in international development</h1>
+    <p class="lede">I study aid effectiveness and evaluation theory, and lead evaluations spanning project-level design to national and international policy — working with government agencies, domestic and international NGOs, private consulting firms, and multilateral organizations across various countries.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="#publications">View publications</a>
+      <a class="btn btn-secondary" href="#practice">Current projects</a>
+    </div>
+    <div class="stats">
+      <div><p class="stat-num serif">25+</p><p class="stat-label">papers</p></div>
+      <div><p class="stat-num serif">30+</p><p class="stat-label">projects</p></div>
+      <div><p class="stat-num serif">10+</p><p class="stat-label">countries</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section-line" id="about">
+    <div class="about-grid">
+      <img src="assets/photo.jpg" alt="Jae Eun Shin portrait">
+      <div>
+        <p>I'm an Assistant Professor at the Graduate School of International Studies, Yonsei University, where I teach and research international development evaluation, aid effectiveness, and policy analysis. I hold a PhD in Public Policy from Seoul National University and a Master of International Affairs from Columbia University.</p>
+        <p>Alongside my academic work, I actively lead and contribute to evaluation projects for government agencies, multilateral organizations, and NGOs — including Korea's ODA performance management system, ADB capacity-building programs, and evaluations for KOICA, the World Bank–linked agencies, and international NGOs. My work moves between designing evaluation frameworks in theory and applying them in the field.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="section-line" id="research">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Focus areas</p>
+        <h2>Research</h2>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Aid effectiveness &amp; donor behavior</h3>
+        <p>How emerging donor competition, diversification, and recipient ownership shape development outcomes.</p>
+      </div>
+      <div class="card">
+        <h3>Evaluation theory &amp; methods</h3>
+        <p>Theory-based and mixed-methods evaluation design, from RCTs to generative causation frameworks.</p>
+      </div>
+      <div class="card">
+        <h3>Policy transfer &amp; knowledge sharing</h3>
+        <p>What makes cross-country policy transfer succeed — with a focus on Korea's Knowledge Sharing Program.</p>
+      </div>
+      <div class="card">
+        <h3>Gender-responsive evaluation</h3>
+        <p>Embedding gender analysis into evaluations of health, education, and social protection programs.</p>
+      </div>
+      <div class="card">
+        <h3>SDGs &amp; sustainable development education</h3>
+        <p>Evaluating education and capacity-building programs aligned with the Sustainable Development Goals.</p>
+      </div>
+      <div class="card">
+        <h3>Climate &amp; carbon accounting</h3>
+        <p>Cross-database analysis of carbon emissions accounting in the context of CBAM and trade policy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="section-line" id="publications">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Selected work</p>
+        <h2>Publications</h2>
+      </div>
+      <a class="more" href="assets/Jae_Eun_Shin_CV.pdf" target="_blank">Full list in CV →</a>
+    </div>
+
+    <div class="pub">
+      <span class="pub-year">2026</span>
+      <p>Zhang, X., Ho, J.-Y., <strong>Shin, J.E.</strong>, &amp; Kim, J. A social impact assessment system for innovation pilot projects in LMICs. <span class="journal">Evaluation.</span> <span class="tag">(SSCI)</span></p>
+    </div>
+    <div class="pub">
+      <span class="pub-year">2026</span>
+      <p><strong>Shin, J.E.</strong>, Kim, E., Kim, N.Y., &amp; Lee, S.W. Democracy comprehension and life satisfaction among North Korean defectors. <span class="journal">Asia and Pacific Migration Journal.</span> <span class="tag">(SSCI)</span></p>
+    </div>
+    <div class="pub">
+      <span class="pub-year">2025</span>
+      <p>Kim, E.Y., Park, K., Kim, S.H., &amp; <strong>Shin, J.E.</strong> Vocational training program for people with disabilities in Western Uganda: assessing the unobserved outcomes. <span class="journal">Canadian Journal of Development Studies.</span> <span class="tag">(SSCI)</span></p>
+    </div>
+    <div class="pub">
+      <span class="pub-year">2025</span>
+      <p><strong>Shin, J.E.</strong> &amp; Lee, S.W. Democracy and aid-led development: analysis with dispersion measure of democracy and South Korea's Knowledge Sharing Project outcome. <span class="journal">Review of Development Economics.</span> <span class="tag">(SSCI)</span></p>
+    </div>
+    <div class="pub">
+      <span class="pub-year">2025</span>
+      <p><strong>Shin, J.E.</strong>, Choi, J.H., Lee, H.J., Oh, J.H., &amp; Lee, S.W. Protocol paper: randomized controlled trial of the smart online-to-offline model development for chronic diseases management. <span class="journal">Trials.</span> <span class="tag">(SCI)</span></p>
+    </div>
+    <div class="pub">
+      <span class="pub-year">2023</span>
+      <p><strong>Shin, J.E.</strong>, Yu, M., &amp; Lee, S.W. Comprehensive evaluation framework building for integrated development program. <span class="journal">Evaluation.</span> <span class="tag">(SSCI)</span></p>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="section-line" id="practice">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Contracted &amp; field work</p>
+        <h2>Practice</h2>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-title">Uzbekistan Tashkent City Smart Bus System Building Project</p>
+        <p class="proj-role">Performance Management PL (Level 2 Expert)</p>
+      </div>
+      <p class="proj-when">2026–2029</p>
+    </div>
+    <div class="proj">
+      <div>
+        <p class="proj-title">EDCF Philippines Puerto Princesa Airport Improvement — Ex-Post Evaluation</p>
+        <p class="proj-role">Deputy PM &amp; Level 2 Evaluation Specialist</p>
+      </div>
+      <p class="proj-when">2026–2027</p>
+    </div>
+    <div class="proj">
+      <div>
+        <p class="proj-title">FH Korea Uganda Vocational Training &amp; Disability Rights Advocacy (Phase 2) — Final Evaluation</p>
+        <p class="proj-role">Principal Investigator</p>
+      </div>
+      <p class="proj-when">2026</p>
+    </div>
+    <div class="proj">
+      <div>
+        <p class="proj-title">Integrated ODA Performance Management System Building</p>
+        <p class="proj-role">PI, Yonsei team (with Seoul National University)</p>
+      </div>
+      <p class="proj-when">2025</p>
+    </div>
+    <div class="proj">
+      <div>
+        <p class="proj-title">ADB Indonesia CCS (Carbon Capture and Storage) Capacity Building</p>
+        <p class="proj-role">Consultant, Training Facilitator</p>
+      </div>
+      <p class="proj-when">2024–2025</p>
+    </div>
+    <div class="proj">
+      <div>
+        <p class="proj-title">Midterm Evaluation, UNESCO APCIEU Teachers Exchange Program</p>
+        <p class="proj-role">Principal Investigator</p>
+      </div>
+      <p class="proj-when">2023</p>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section class="section-line" id="teaching">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Courses &amp; programs</p>
+        <h2>Teaching</h2>
+      </div>
+    </div>
+    <div class="teach-grid">
+      <div>
+        <h4>Graduate courses — Yonsei GSIS &amp; UIC</h4>
+        <ul>
+          <li>Project Evaluation in International Development</li>
+          <li>Applied Methods for Impact Evaluation in Development</li>
+          <li>Monitoring and Evaluation for International Development Projects</li>
+          <li>Seminar on the SDGs</li>
+          <li>Intro to Global Affairs: International Development Cooperation</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Executive &amp; capacity-building programs</h4>
+        <ul>
+          <li>KOICA STEP-UP I &amp; II — Career development &amp; M&amp;E methodology</li>
+          <li>Policy Coordination Office Evaluation Capacity Building Program</li>
+          <li>Busan Global City Foundation ODA Capacity Building Program</li>
+          <li>KOFIH Lee Jong Wook Fellowship — M&amp;E in International Development</li>
+          <li>KOICA Kenya HRD Capacity Building — Policy Evaluation &amp; Monitoring</li>
+          <li>KOICA Laos Project Cycle Management Capacity Building — Aid Harmonization</li>
+          <li>KOICA Kyrgyzstan Impact Evaluation Capacity Building — Aid Harmonization</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLABORATE -->
+  <section id="contact">
+    <div class="collab">
+      <h2>Interested in collaborating?</h2>
+      <p>I'm always open to new research partnerships and evaluation engagements. Reach out about either of the following, and I'll get back to you shortly.</p>
+      <div class="collab-grid">
+        <div class="collab-card">
+          <h3>Academic co-research</h3>
+          <p>Joint papers, comparative studies, or grant proposals in development evaluation, aid policy, or related fields.</p>
+          <a href="mailto:jshin0105@yonsei.ac.kr?subject=Research%20collaboration%20inquiry">Propose a collaboration →</a>
+        </div>
+        <div class="collab-card">
+          <h3>Contracted evaluation &amp; consulting</h3>
+          <p>Program evaluations, impact assessments, or evaluation framework design for agencies, NGOs, and multilateral programs.</p>
+          <a href="mailto:jshin0105@yonsei.ac.kr?subject=Evaluation%20project%20inquiry">Discuss a project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <p>© 2026 Jae Eun Shin · Graduate School of International Studies, Yonsei University</p>
+      <div class="foot-links">
+        <a href="mailto:jshin0105@yonsei.ac.kr">jshin0105@yonsei.ac.kr</a>
+        <a href="assets/Jae_Eun_Shin_CV.pdf" target="_blank">CV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
